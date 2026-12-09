@@ -1,0 +1,251 @@
+local a={cache={}}do do local function __modImpl()local b={}return(setmetatable(
+{},{__index=function(c,d)local e=b[d]if e==nil then e=game:GetService(d)b[d]=e
+end return e end}))end function a.a()local b=a.cache.a if not b then b={c=
+__modImpl()}a.cache.a=b end return b.c end end do local function __modImpl()
+local function Grey(b)return Color3.fromRGB(b,b,b)end local b,c=Color3.new(0,0,0
+),Color3.new(1,1,1)local d={Black=b,White=c,Grey=Grey,DefaultAccent=Color3.
+fromRGB(46,230,120)}function d.Colors()local e={Window=Grey(12),SectionHeader=
+Grey(15),SectionBody=Grey(18),Control=Grey(28),ControlHover=Grey(34),
+ControlPress=Grey(23),ControlKnob=Grey(105),ControlKnobHover=Grey(135),InputBg=
+Grey(14),Stroke=Grey(32),StrokeHover=Grey(48),Popup=Grey(19),PopupHover=Grey(27)
+,Text=Grey(255),SectionTitle=Grey(215),Muted=Grey(125),Bar=Grey(12),Pill=Grey(26
+),Hover=Grey(18),Label=Grey(255),Accent=d.DefaultAccent}d.DeriveAccent(e)return
+e end local e={SectionHeader=0.012,InputBg=0.008,SectionBody=0.025,Hover=0.025,
+Popup=0.029,Pill=0.058,PopupHover=0.062,Control=0.066,ControlPress=0.045,
+ControlHover=0.09,Stroke=0.082,StrokeHover=0.148,ControlKnob=0.383,
+ControlKnobHover=0.506,Muted=0.465,SectionTitle=0.835}d.Roles={'Window','Bar',
+'Text','Label'}for f in e do table.insert(d.Roles,f)end local f={{1,0,0},{-1,0,0
+},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}}function d.Distinct(g,h)if not h[g:ToHex()]
+then return g end local i,j,k=math.round(g.R*255),math.round(g.G*255),math.
+round(g.B*255)for l=1,3 do for m,n in f do local o=Color3.fromRGB(math.clamp(i+n
+[1]*l,0,255),math.clamp(j+n[2]*l,0,255),math.clamp(k+n[3]*l,0,255))if not h[o:
+ToHex()]then return o end end end return g end function d.AccentHexes(g)return{[
+g.Accent:ToHex()]=true,[g.IconHover:ToHex()]=true,[g.IconIdle:ToHex()]=true}end
+function d.Palette(g,h,i)local j={Window=g,Bar=g,Text=h,Label=h}for k,l in e do
+j[k]=g:Lerp(h,l)end if i then for k,l in j do j[k]=d.Distinct(l,i)end end return
+j end d.Presets={{'Default',Grey(12),c,d.DefaultAccent},{'Midnight',Color3.
+fromRGB(10,13,24),Color3.fromRGB(232,238,255),Color3.fromRGB(96,146,255)},{
+'Ocean',Color3.fromRGB(7,20,24),Color3.fromRGB(224,246,248),Color3.fromRGB(38,
+198,218)},{'Violet',Color3.fromRGB(16,11,26),Color3.fromRGB(240,232,255),Color3.
+fromRGB(170,112,255)},{'Rose',Color3.fromRGB(24,12,17),Color3.fromRGB(255,236,
+242),Color3.fromRGB(255,102,153)},{'Mocha',Color3.fromRGB(25,19,16),Color3.
+fromRGB(245,235,226),Color3.fromRGB(224,154,92)},{'Amoled',b,c,Color3.fromRGB(
+255,255,255)},{'Light',Color3.fromRGB(238,238,242),Color3.fromRGB(24,24,28),
+Color3.fromRGB(32,156,88)}}function d.PresetNames()local g={}for h,i in d.
+Presets do table.insert(g,i[1])end return g end function d.DeriveAccent(g)local
+h={}for i,j in d.Roles do h[g[j]:ToHex()]=true end local i=d.Distinct(g.Accent,h
+)g.Accent=i g.IconActive=i g.IconHover=d.Distinct(i:Lerp(b,0.18),h)g.IconIdle=d.
+Distinct(i:Lerp(b,0.38),h)end d.Metrics={Window=Vector2.new(600,400),
+WindowRadius=8,Inset=12,HeaderTop=11,HeaderHeight=20,HeaderText=14,LogoSize=17,
+HeaderGap=11,ColumnGap=10,SectionGap=10,SectionRadius=6,SectionHeaderHeight=30,
+SectionPad=10,SectionIcon=14,RowGap=9,ControlRadius=4,FadeHeight=22,
+FloatMinWidth=240,TextPad=6,BarPad=6,TabHeight=38,TabCollapsed=46,TabExpanded=
+100,TabGap=4,PillRadius=6,BarRadius=9,TabIcon=22,LabelShift=6,BarGap=12,Margin=
+16,HudRadius=6,HudMargin=12}do local g=d.Metrics g.IconXIdle=(g.TabCollapsed-g.
+TabIcon)//2 g.IconXActive=(g.TabHeight-g.TabIcon)//2 g.LabelX=g.IconXActive+g.
+TabIcon g.LabelWidth=g.TabExpanded-g.LabelX g.BarHeight=g.TabHeight+g.BarPad*2 g
+.Stage=Vector2.new(g.Window.X+g.Margin*2,g.Window.Y+g.BarGap+g.BarHeight+g.
+Margin*2)end local g,h=Enum.EasingDirection.Out,Enum.EasingDirection.In d.Motion
+={Move=TweenInfo.new(0.3,Enum.EasingStyle.Cubic,g),LabelIn=TweenInfo.new(0.22,
+Enum.EasingStyle.Quad,g,0,false,0.06),LabelOut=TweenInfo.new(0.1,Enum.
+EasingStyle.Quad,g),Color=TweenInfo.new(0.2,Enum.EasingStyle.Quad,g),Hover=
+TweenInfo.new(0.14,Enum.EasingStyle.Quad,g),Control=TweenInfo.new(0.18,Enum.
+EasingStyle.Cubic,g),Slide=TweenInfo.new(0.08,Enum.EasingStyle.Quad,g),PageOut=
+TweenInfo.new(0.1,Enum.EasingStyle.Quad,h),PageIn=TweenInfo.new(0.16,Enum.
+EasingStyle.Quad,g),PopupIn=TweenInfo.new(0.14,Enum.EasingStyle.Quad,g),PopupOut
+=TweenInfo.new(0.1,Enum.EasingStyle.Quad,h),Fade=TweenInfo.new(0.18,Enum.
+EasingStyle.Quad,g),Intro=TweenInfo.new(0.35,Enum.EasingStyle.Cubic,g),BarIntro=
+TweenInfo.new(0.4,Enum.EasingStyle.Cubic,g,0,false,0.05),SmoothSpeed=30}return d
+end function a.b()local b=a.cache.b if not b then b={c=__modImpl()}a.cache.b=b
+end return b.c end end do local function __modImpl()local b=a.a()local c,d,e,f,g
+=b.TweenService,b.UserInputService,b.GuiService,{},setmetatable({},{__mode='k'})
+f.ColorTweens=g function f.Tween(h,i,j)local k,l=c:Create(h,i,j),nil for m,n in
+j do if typeof(n)=='Color3'then local o=g[h]if not o then o={}g[h]=o end o[m]={k
+,j,i}l=true end end if l then k.Completed:Once(function()local m=g[h]if not m
+then return end for n,o in m do if o[1]==k then m[n]=nil end end if next(m)==nil
+then g[h]=nil end end)end k:Play()return k end function f.Apply(h,i,j,k)if k
+then for l,m in j do h[l]=m end else f.Tween(h,i,j)end end function f.New(h,i,j)
+local k=Instance.new(h)for l,m in i do k[l]=m end k.Parent=j return k end
+function f.Corner(h,i)return f.New('UICorner',{CornerRadius=UDim.new(0,i)},h)end
+function f.Padding(h,i,j,k,l)return f.New('UIPadding',{PaddingTop=UDim.new(0,i),
+PaddingRight=UDim.new(0,j or i),PaddingBottom=UDim.new(0,k or i),PaddingLeft=
+UDim.new(0,l or j or i)},h)end function f.HList(h,i,j)return f.New(
+'UIListLayout',{FillDirection=Enum.FillDirection.Horizontal,HorizontalAlignment=
+j or Enum.HorizontalAlignment.Left,VerticalAlignment=Enum.VerticalAlignment.
+Center,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,i)},h)end
+function f.VList(h,i)return f.New('UIListLayout',{FillDirection=Enum.
+FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder,Padding=UDim.new(0,i
+)},h)end function f.IsClick(h)return h.UserInputType==Enum.UserInputType.
+MouseButton1 or h.UserInputType==Enum.UserInputType.Touch end function f.Pointer
+(h)if h then return Vector2.new(h.Position.X,h.Position.Y)end return d:
+GetMouseLocation()-e:GetGuiInset()end function f.Inside(h,i)local j,k=h.
+AbsolutePosition,h.AbsoluteSize return i.X>=j.X and i.X<=j.X+k.X and i.Y>=j.Y
+and i.Y<=j.Y+k.Y end function f.Viewport()local h=workspace.CurrentCamera return
+h and h.ViewportSize or Vector2.new(1920,1080)end function f.GuiParent()if type(
+gethui)=='function'then local h,i=pcall(gethui)if h and i then return i end end
+local h,i=pcall(function()local h,i=game:GetService('CoreGui'),Instance.new(
+'Folder')i.Parent=h i:Destroy()return h end)if h and i then return i end return
+b.Players.LocalPlayer:WaitForChild('PlayerGui')end function f.EnsureFolder(h)if
+type(makefolder)~='function'or type(isfolder)~='function'then return end local i
+=''for j in string.gmatch(h,'[^/]+')do i=i==''and j or`{i}/{j}`if not isfolder(i
+)then makefolder(i)end end end function f.CanWrite()return type(writefile)==
+'function'and type(readfile)=='function'and type(isfile)=='function'end function
+f.EscapeRich(h)return(tostring(h):gsub('&','&amp;'):gsub('<','&lt;'):gsub('>',
+'&gt;'))end local h={RightShift='RShift',LeftShift='LShift',RightControl='RCtrl'
+,LeftControl='LCtrl',RightAlt='RAlt',LeftAlt='LAlt',Return='Enter',Backquote='`'
+,Insert='Ins',MouseButton1='MB1',MouseButton2='MB2',MouseButton3='MB3'}function
+f.KeyName(i)if not i or i==Enum.KeyCode.Unknown then return'None'end return h[i.
+Name]or i.Name end return f end function a.c()local b=a.cache.c if not b then b=
+{c=__modImpl()}a.cache.c=b end return b.c end end do local function __modImpl()
+return{Extent=660,Sizes={[32]={base=
+[[iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABkklEQVR42u3VIWwCMRTGcQQCgUBMICYQCCQSiZxATE4gEBOofxCISRLkBHICgZxATCInEJMIxARiYoJ8QSAQCARLk15CLhDu2l6WJbvkS8793mtf21zu/0vxSSpJaknqSRrY9CXdSypnheYltSXNJR2vZGGLK4XCTWerBHA8G0ld365fHOB4hi54UdK7J7yW1HHt/s0D3puuTROueN8Dn0qq+ux71XaQFl5KaoaY+InLpJuBDYHfpOj+IGkU7KzbAh4T4jNJtSxuu9crsLmMWlne8csL8NaejHwoC3g4V8DuzD6PQz4wQB2YA0fgNl7AKW4enXpAuAyMgYPFTSrnVuBL0kNAOA/0ge0JfLEAc54LAfEWsDoDmxwyG2agBswuwFEWWcAlYBTb50t5zgXe5y6wSQBHaYTCm8AyBRxm+YEqME0JR7nzgYvAENg74lMfvAOsHWGTT9OAC9wAPjzgCC+74G1P+Gjv/vJvLP0OeDLHNMTUF4CeOUIJ4G9g4NX1lWIq5j23iHnhJvbfrFQt9xe/HxztiVt070ijAAAAAElFTkSuQmCC]]
+,accent=
+[[iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABAElEQVR42u2WqxKCQBRADQQDgWAwGIhEopHoJxj4AKOBSDP6AUajn2AkGAwGo9FAJBgMBMJxdmZnnHFE5PIwuKcvZ5f7HAwMhn8AGAIxcALsvuVz4MqTfV9iH0h4z7JL8QjYAAXl3ACnbbEFRPrj3xC3KZ8BF+qRtiH2VFIh4w5MpGIHWFfE+RNbYCyN8wLIhOIjMJW+OgDOQnEKhFKxC+yE4hxYibqfOqQP50K5urQrfXWof5sEFaagSWkdhOJMJ6jVtLaTmuJCl6TTVlcLa8hVE/K6mN1V8Vdtd9b1DC+bYlHjOH95id1LnNWIHfW5ydi6IlRS+j/b5cxGazB0zQP59ssHEZNuJQAAAABJRU5ErkJggg==]]
+},[128]={base=
+[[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]]
+,accent=
+[[iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADqklEQVR42u3dn1ekURzH8YGBIAgGgoGBhSAIgiAIgiBYCIKFYGAhWFgIgs5ZCMJgYSEIgiAIgmBhIQiCYCFYCIIgCIKBz557zm1/nZ1mmnl+3Of5vF9/wMLz+fbcee733u82GgAAAAAAAAAAAAAAAAAAACicpK6kK0kzPA2v4BclXeq3O4rAI/i2pCP9XyiCNk+pnsFPSNqR9KSXfZc0xROrV/jrkn5oeOeSmjy56gc/L+mbRrPHE6xu8NOSvkjqaTxveZrVCr4paUvSg7IR/p0OT7Ya4a9KulH2vvJ00w5+RtKZ8rXJk04v+ClJ+xms88N4ZClIa51/L+lexTrh6Zcf/rKka5VnmRTKCf6NpGOV74o0ig1+UtLuENu3RdogmWLC34jNmdTcsE2cb/ALki6UNnYIcwg+tGkPVQ2XJJZd8KFNux2/tatkgfTGD/+1bdqUHJDg6MHPhT12VVv4MpkkzdcF38qoTZuKLqkOv337McM2bSrOSXdw+CvxnF0d9Tg/2D/4Itq0KXhH2n8HH9q0ezVa5wc5JPVy27Rlo00saSler3IS9i/W3YPvvHDLpq6e4gWTCefgQ5v2U2Jt2kLWe/urY+FXr6Rbs+DDJdJF9+Cr0KbN2p39AZB4y+bAcJ3ftd7kqXCbduzPunAG0f2vfi2nWzYpu7Y/9StpNl6NdhIaVJvW5/xim/az0fbtcyNn332db8bqfzD7qw9vuVnatPVt0/YTftesugcfbtmcGq7zW+7bt25t2mdhD2PafZ3vJnrLJk9hNtC8++v+32GIDm7tT+nQpvXevt0xbNMe2U/woE3rG/w4wxCr3Kbtum/fOrZpe/FT1r5Nu2W4fXtKmza/YYgpC9vVK7RpadPabt/uG7ZpQ2u6RZuWNq1l+GUPQyyrTbvWcBcvXDi97h/jwdOJBn4Vgcumjneb9oUC2K558BdM2Br8yUeb1rwI6rTZ8xQvkjJRy3AZoE07YgG0Kx58GBaxRJLjFUEVByzdxzExTNPOqPFDm5Yfg8k743/dzq8ANmjTehdAM8G3wEMc+8o6b/YW6MVBzy1SKf4tUPYlzjDafY40yiuClZKCZxhiQkVwQpvWuwA6BQ1sYhhiwkWwSZuWIsj6dDDDECtWAO2MRrI/D0OkTWv4VXBsf8umBkWwM0LwDEOsWREMOwSCNm1NC2BywClihiEaFEGrz1YxbVqjIpj+owgYhmhcBB9Y5wEAAAAAAAAAAAAAAAAAAAAAAAAAeJWfQ2rqqW27NUAAAAAASUVORK5CYII=]]
+}}}end function a.d()local b=a.cache.d if not b then b={c=__modImpl()}a.cache.d=
+b end return b.c end end do local function __modImpl()local b,c=a.b(),a.c()local
+d,e,f,g,h,i,j,k,l,m=c.New,290,640,-30,-22,38,92,13,Color3.fromRGB(233,233,233),
+Color3.fromRGB(110,110,110)local function Band(n,o)local p,q=0.002,{}local 
+function Add(r,s)r=math.clamp(r,0,1)if#q==0 or r>q[#q].Time then table.insert(q,
+NumberSequenceKeypoint.new(r,s))end end Add(0,n<=0 and 0 or 1)if n>0 then Add(n-
+p,1)Add(n,0)end if o<1 then Add(o,0)Add(o+p,1)end Add(1,o>=1 and 0 or 1)return
+NumberSequence.new(q)end local n={}function n.new(o,p,q,r)local s=o/f local t,u,
+v=e*2*s,math.max(k*s,0.6),j*s local function Fraction(w)return(w+t/2)/t end
+local w={Name='Logo',Size=UDim2.fromOffset(o,o),BackgroundTransparency=1}for x,y
+in r or{}do w[x]=y end local x=d('Frame',w,q)local y=x.ZIndex local function 
+Slice(z,A,B,C,D)local E=d('Frame',{Name=z,AnchorPoint=Vector2.new(0.5,0.5),Size=
+UDim2.fromOffset(t,t),BackgroundColor3=A,BorderSizePixel=0,ZIndex=y},x)d(
+'UICorner',{CornerRadius=UDim.new(1,0)},E)d('UIGradient',{Rotation=90,
+Transparency=Band(B,C)},E)return{Object=E,Shift=D}end local z,A,B={Slice('Top',l
+,0,Fraction(-v-u),h),Slice('Middle',p or b.DefaultAccent,Fraction(-v+u),
+Fraction(v-u),i),Slice('Bottom',m,Fraction(v+u),1,h)},{Frame=x},g local function 
+Layout()local C=math.rad(B)local D=Vector2.new(math.cos(C),math.sin(C))for E,F
+in z do local G=D*F.Shift*s F.Object.Rotation=B F.Object.Position=UDim2.new(0.5,
+G.X,0.5,G.Y)end end function A:SetAccent(C)z[2].Object.BackgroundColor3=C end
+function A:SetRotation(C)B=g+C Layout()end function A:SetShift(C)z[2].Shift=C
+Layout()end Layout()return A end local o,p,q=a.d(),
+[[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/]],{}for r=1,#
+p do q[string.byte(p,r)]=r-1 end local function Decode(r)local s,t,u={},0,0 for
+v=1,#r do local w=q[string.byte(r,v)]if w then t=bit32.bor(bit32.lshift(t,6),w)u
++=6 if u>=8 then u-=8 table.insert(s,string.char(bit32.band(bit32.rshift(t,u),
+0xff)))end end end return table.concat(s)end local r={}function n.Assets(s)if r[
+s]~=nil then return r[s]or nil end local t,u=pcall(function()assert(type(
+getcustomasset)=='function'and c.CanWrite(),'no custom assets')local t,u=`{s}/assets`
+,{}c.EnsureFolder(t)for v,w in o.Sizes do u[v]={}for x,y in w do local z,A=
+Decode(y),`{t}/logo-{v}-{x}.png`if not isfile(A)or readfile(A)~=z then
+writefile(A,z)end u[v][x]=getcustomasset(A)end end return u end)r[s]=t and u or
+false return t and u or nil end function n.image(s,t,u,v,w)local x={Name='Logo',
+Size=UDim2.fromOffset(s,s),BackgroundTransparency=1}for y,z in w or{}do x[y]=z
+end local y,z,A=d('Frame',x,v),0 for B in u do z=math.max(z,B)if B>=s and(not A
+or B<A)then A=B end end local B=u[A or z]local function Layer(C,D)return d(
+'ImageLabel',{Name=C,BackgroundTransparency=1,Size=UDim2.fromScale(1,1),Image=B[
+string.lower(C)],ImageColor3=D,ScaleType=Enum.ScaleType.Fit,ZIndex=y.ZIndex},y)
+end Layer('Base',Color3.new(1,1,1))local C,D=Layer('Accent',t or b.DefaultAccent
+),{Frame=y}function D:SetAccent(E)C.ImageColor3=E end return D end return n end
+function a.e()local b=a.cache.e if not b then b={c=__modImpl()}a.cache.e=b end
+return b.c end end end local b,c,d,e,f=a.a(),a.b(),a.c(),a.e(),'NTqEHDR8c'local
+g,h,i=`https://discord.gg/{f}`,
+[[https://api.jnkie.com/api/v1/luascripts/public/ef914d5a8509cd5b71454284c02a94f26955767d1437e40e3393ee3cecc42d73/download]]
+,'tabs'local j,k,l,m,n,o,p,q,r,s,t,u=`{i}/key.txt`,b.HttpService,b.
+UserInputService,d.New,d.Tween,d.Corner,d.Padding,c.Grey,c.Colors(),c.Motion,
+Color3.fromRGB(255,96,96),type(getgenv)=='function'and getgenv()or _G local 
+function Face(v)return Font.new('rbxasset://fonts/families/Inter.json',v)end
+local v,w,x=Face(Enum.FontWeight.Regular),Face(Enum.FontWeight.Medium),Face(Enum
+.FontWeight.SemiBold)local function ReadKey()local y,z=pcall(function()return d.
+CanWrite()and isfile(j)and readfile(j)or''end)return y and z or''end local 
+function SaveKey(y)pcall(function()if d.CanWrite()then d.EnsureFolder(i)
+writefile(j,y)end end)end local function CopyInvite()local y=setclipboard or
+toclipboard or(syn and syn.write_clipboard)return type(y)=='function'and pcall(y
+,g)end local function OpenInvite()local y=request or http_request or(syn and syn
+.request)or(http and http.request)if type(y)~='function'then return end task.
+spawn(pcall,y,{Url='http://127.0.0.1:6463/rpc?v=1',Method='POST',Headers={[
+'Content-Type']='application/json',Origin='https://discord.com'},Body=k:
+JSONEncode({cmd='INVITE_BROWSER',args={code=f},nonce=k:GenerateGUID(false)})})
+end local y={Frame={'BackgroundTransparency'},TextLabel={
+'BackgroundTransparency','TextTransparency'},TextButton={
+'BackgroundTransparency','TextTransparency'},TextBox={'BackgroundTransparency',
+'TextTransparency'},ImageLabel={'BackgroundTransparency','ImageTransparency'},
+UIStroke={'Transparency'}}local function Snapshot(z)local A={}for B,C in{z,table
+.unpack(z:GetDescendants())}do local D=y[C.ClassName]if D then local E={}for F,G
+in D do E[G]=C[G]end A[C]=E end end return A end local function Fade(z,A,B)for C
+,D in z do local E={}for F,G in D do E[F]=A and G or 1 end n(C,B,E)end end local 
+function Hide(z)for A,B in z do for C in B do A[C]=1 end end end local function 
+Text(z,A)local B={BackgroundTransparency=1,FontFace=v,TextSize=13,TextColor3=r.
+Text,TextXAlignment=Enum.TextXAlignment.Left}for C,D in z do B[C]=D end return
+m('TextLabel',B,A)end local function Stroke(z,A)return m('UIStroke',{Color=A or
+r.Stroke,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Thickness=1},z)end local 
+function Button(z,A,B,C,D)local E={AutoButtonColor=false,BackgroundColor3=B,
+BorderSizePixel=0,FontFace=w,TextSize=13,TextColor3=r.Text}for F,G in z do E[F]=
+G end local F=m('TextButton',E,A)o(F,c.Metrics.ControlRadius)F.MouseEnter:
+Connect(function()n(F,s.Hover,{BackgroundColor3=C})end)F.MouseLeave:Connect(
+function()n(F,s.Hover,{BackgroundColor3=B})end)F.MouseButton1Down:Connect(
+function()n(F,s.Hover,{BackgroundColor3=D})end)F.MouseButton1Up:Connect(function
+()n(F,s.Hover,{BackgroundColor3=C})end)return F end local z=u.IndexHubLoader if
+z then pcall(z.Destroy,z)end local A,B,C=360,34,m('ScreenGui',{Name=
+'IndexLoader',ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=1000,
+ZIndexBehavior=Enum.ZIndexBehavior.Sibling},d.GuiParent())u.IndexHubLoader=C
+local D=m('Frame',{Name='Card',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.
+fromScale(0.5,0.5),Size=UDim2.fromOffset(A,0),AutomaticSize=Enum.AutomaticSize.Y
+,BackgroundColor3=r.Window,BorderSizePixel=0},C)o(D,c.Metrics.WindowRadius)
+Stroke(D)p(D,16)d.VList(D,12)local E,F=m('UIScale',{Scale=0.96},D),m('Frame',{
+Name='Header',LayoutOrder=1,Size=UDim2.new(1,0,0,20),BackgroundTransparency=1},D
+)do local G,H=e.Assets(i),{AnchorPoint=Vector2.new(0,0.5),Position=UDim2.
+fromScale(0,0.5)}if G then e.image(18,r.Accent,G,F,H)else e.new(18,r.Accent,F,H)
+end end Text({Text='tabs',FontFace=x,TextSize=15,Position=UDim2.fromOffset(26,0)
+,Size=UDim2.new(1,-52,1,0)},F)local G=m('TextButton',{Name='Close',AnchorPoint=
+Vector2.new(1,0.5),Position=UDim2.fromScale(1,0.5),Size=UDim2.fromOffset(20,20),
+BackgroundTransparency=1,FontFace=v,Text='\u{d7}',TextSize=20,TextColor3=r.Muted
+},F)G.MouseEnter:Connect(function()n(G,s.Hover,{TextColor3=r.Text})end)G.
+MouseLeave:Connect(function()n(G,s.Hover,{TextColor3=r.Muted})end)local H=m(
+'Frame',{Name='Intro',LayoutOrder=2,Size=UDim2.fromScale(1,0),AutomaticSize=Enum
+.AutomaticSize.Y,BackgroundTransparency=1},D)d.VList(H,4)Text({LayoutOrder=1,
+Text='Enter your key',FontFace=x,TextSize=16,Size=UDim2.new(1,0,0,20)},H)Text({
+LayoutOrder=2,Text='Join our Discord to get a key, then paste it below.',
+TextColor3=r.Muted,TextWrapped=true,Size=UDim2.fromScale(1,0),AutomaticSize=Enum
+.AutomaticSize.Y},H)local I=m('Frame',{Name='Invite',LayoutOrder=3,Size=UDim2.
+new(1,0,0,B),BackgroundColor3=r.InputBg,BorderSizePixel=0},D)o(I,c.Metrics.
+ControlRadius)Stroke(I)Text({Text=`discord.gg/{f}`,FontFace=w,Position=UDim2.
+fromOffset(10,0),Size=UDim2.new(1,-100,1,0),TextTruncate=Enum.TextTruncate.AtEnd
+},I)local J,K=Button({Name='Join',Text='Join',TextSize=12,AnchorPoint=Vector2.
+new(1,0.5),Position=UDim2.new(1,-5,0.5,0),Size=UDim2.fromOffset(76,B-10)},I,r.
+Control,r.ControlHover,r.ControlPress),m('TextBox',{Name='Key',LayoutOrder=4,
+Size=UDim2.new(1,0,0,B),BackgroundColor3=r.InputBg,BorderSizePixel=0,
+ClearTextOnFocus=false,FontFace=w,TextSize=13,TextColor3=r.Text,PlaceholderText=
+'Paste your key here',PlaceholderColor3=r.Muted,Text=ReadKey(),TextXAlignment=
+Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd},D)o(K,c.Metrics.
+ControlRadius)p(K,0,10)local L=Stroke(K)K.Focused:Connect(function()n(L,s.Hover,
+{Color=r.Accent})end)local M,N=Button({Name='Load',LayoutOrder=5,Text='Load',
+FontFace=x,TextColor3=q(12),Size=UDim2.new(1,0,0,B)},D,r.Accent,r.Accent:Lerp(c.
+White,0.15),r.Accent:Lerp(c.Black,0.15)),Text({Name='Status',LayoutOrder=6,Text=
+'',TextSize=12,TextColor3=r.Muted,TextXAlignment=Enum.TextXAlignment.Center,
+TextWrapped=true,Size=UDim2.fromScale(1,0),AutomaticSize=Enum.AutomaticSize.Y,
+Visible=false},D)local function SetStatus(O,P)N.Visible=O~=nil and O~=''N.Text=O
+or''N.TextColor3=P or r.Muted end do local O,P,Q F.InputBegan:Connect(function(R
+)if d.IsClick(R)then O,P,Q=R,R.Position,D.Position end end)l.InputChanged:
+Connect(function(R)if not O then return end local S=R.UserInputType==Enum.
+UserInputType.MouseMovement or(R.UserInputType==Enum.UserInputType.Touch and R==
+O)if S then local T=R.Position-P D.Position=UDim2.new(Q.X.Scale,Q.X.Offset+T.X,Q
+.Y.Scale,Q.Y.Offset+T.Y)end end)l.InputEnded:Connect(function(R)if R==O or R.
+UserInputType==Enum.UserInputType.MouseButton1 then O=nil end end)end local O,P=
+Snapshot(D),false Hide(O)Fade(O,true,s.Intro)n(E,s.Intro,{Scale=1})local 
+function Dismiss()if P then return end P=true Fade(O,false,s.PopupOut)n(E,s.
+PopupOut,{Scale=0.96})task.delay(s.PopupOut.Time+0.05,function()C:Destroy()if u.
+IndexHubLoader==C then u.IndexHubLoader=nil end end)end G.MouseButton1Click:
+Connect(Dismiss)local Q=0 J.MouseButton1Click:Connect(function()local R=
+CopyInvite()OpenInvite()Q+=1 SetStatus(R and
+'Invite link copied, paste it into Discord to join.'or`Join at {g}`)if not R
+then return end J.Text='Copied!'n(J,s.Hover,{TextColor3=r.Accent})local S=Q task
+.delay(1.6,function()if S==Q and J.Parent then J.Text='Join'n(J,s.Hover,{
+TextColor3=r.Text})end end)end)local R=false local function Submit()if R or P
+then return end local S=string.match(K.Text,'^%s*(.-)%s*$')if S==''then
+SetStatus('Paste your key first. Get one in the Discord.',t)n(L,s.Hover,{Color=t
+})return end R=true M.Text='Loading...'SetStatus()local T,U=pcall(function()
+local T=game:HttpGet(h)local U,V=loadstring(T)assert(U,V)return U end)if not T
+then R=false M.Text='Load'SetStatus("Couldn't download the script, try again.",t
+)warn('[tabs] loader:',U)return end u.SCRIPT_KEY=S SaveKey(S)Dismiss()task.
+spawn(function()local V,W=pcall(U)if not V then warn('[tabs] script error:',W)
+end end)end M.MouseButton1Click:Connect(Submit)K.FocusLost:Connect(function(S)n(
+L,s.Hover,{Color=r.Stroke})if S then Submit()end end)
