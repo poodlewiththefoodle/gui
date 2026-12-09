@@ -1,0 +1,394 @@
+local a={cache={}}do do local function __modImpl()if not LPH_OBFUSCATED then
+local function Passthrough(b)return b end LPH_ASSUME=Passthrough LPH_OPAQUE=
+Passthrough LPH_ENCSTR=Passthrough LPH_STRENC=Passthrough LPH_ENCNUM=Passthrough
+LPH_NUMENC=Passthrough LPH_REWRITE=Passthrough LPH_ENCBUF=function(b)return
+buffer.fromstring(b)end LPH_BUFENC=function(b)return buffer.fromstring(b)end
+LPH_PRECHECK=function()end LPH_CRASH=function()error('crash macro hit')end end
+return true end function a.a()local b=a.cache.a if not b then b={c=__modImpl()}a
+.cache.a=b end return b.c end end do local function __modImpl()local b={}return(
+setmetatable({},{__index=function(c,d)local e=b[d]if e==nil then e=game:
+GetService(d)b[d]=e end return e end}))end function a.b()local b=a.cache.b if
+not b then b={c=__modImpl()}a.cache.b=b end return b.c end end do local function 
+__modImpl()local function Grey(b)return Color3.fromRGB(b,b,b)end local b,c=
+Color3.new(0,0,0),Color3.new(1,1,1)local d={Black=b,White=c,Grey=Grey,
+DefaultAccent=Color3.fromRGB(46,230,120)}function d.Colors()local e={Window=
+Grey(12),SectionHeader=Grey(15),SectionBody=Grey(18),Control=Grey(28),
+ControlHover=Grey(34),ControlPress=Grey(23),ControlKnob=Grey(105),
+ControlKnobHover=Grey(135),InputBg=Grey(14),Stroke=Grey(32),StrokeHover=Grey(48)
+,Popup=Grey(19),PopupHover=Grey(27),Text=Grey(255),SectionTitle=Grey(215),Muted=
+Grey(125),Bar=Grey(12),Pill=Grey(26),Hover=Grey(18),Label=Grey(255),Accent=d.
+DefaultAccent}d.DeriveAccent(e)return e end local e={SectionHeader=0.012,InputBg
+=0.008,SectionBody=0.025,Hover=0.025,Popup=0.029,Pill=0.058,PopupHover=0.062,
+Control=0.066,ControlPress=0.045,ControlHover=0.09,Stroke=0.082,StrokeHover=
+0.148,ControlKnob=0.383,ControlKnobHover=0.506,Muted=0.465,SectionTitle=0.835}d.
+Roles={'Window','Bar','Text','Label'}for f in e do table.insert(d.Roles,f)end
+local f={{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}}function d.Distinct(
+g,h)if not h[g:ToHex()]then return g end local i,j,k=math.round(g.R*255),math.
+round(g.G*255),math.round(g.B*255)for l=1,3 do for m,n in f do local o=Color3.
+fromRGB(math.clamp(i+n[1]*l,0,255),math.clamp(j+n[2]*l,0,255),math.clamp(k+n[3]*
+l,0,255))if not h[o:ToHex()]then return o end end end return g end function d.
+AccentHexes(g)return{[g.Accent:ToHex()]=true,[g.IconHover:ToHex()]=true,[g.
+IconIdle:ToHex()]=true}end function d.Palette(g,h,i)local j={Window=g,Bar=g,Text
+=h,Label=h}for k,l in e do j[k]=g:Lerp(h,l)end if i then for k,l in j do j[k]=d.
+Distinct(l,i)end end return j end d.Presets={{'Default',Grey(12),c,d.
+DefaultAccent},{'Midnight',Color3.fromRGB(10,13,24),Color3.fromRGB(232,238,255),
+Color3.fromRGB(96,146,255)},{'Ocean',Color3.fromRGB(7,20,24),Color3.fromRGB(224,
+246,248),Color3.fromRGB(38,198,218)},{'Violet',Color3.fromRGB(16,11,26),Color3.
+fromRGB(240,232,255),Color3.fromRGB(170,112,255)},{'Rose',Color3.fromRGB(24,12,
+17),Color3.fromRGB(255,236,242),Color3.fromRGB(255,102,153)},{'Mocha',Color3.
+fromRGB(25,19,16),Color3.fromRGB(245,235,226),Color3.fromRGB(224,154,92)},{
+'Amoled',b,c,Color3.fromRGB(255,255,255)},{'Light',Color3.fromRGB(238,238,242),
+Color3.fromRGB(24,24,28),Color3.fromRGB(32,156,88)}}function d.PresetNames()
+local g={}for h,i in d.Presets do table.insert(g,i[1])end return g end function
+d.DeriveAccent(g)local h={}for i,j in d.Roles do h[g[j]:ToHex()]=true end local
+i=d.Distinct(g.Accent,h)g.Accent=i g.IconActive=i g.IconHover=d.Distinct(i:Lerp(
+b,0.18),h)g.IconIdle=d.Distinct(i:Lerp(b,0.38),h)end d.Metrics={Window=Vector2.
+new(600,400),WindowRadius=8,Inset=12,HeaderTop=11,HeaderHeight=20,HeaderText=14,
+LogoSize=17,HeaderGap=11,ColumnGap=10,SectionGap=10,SectionRadius=6,
+SectionHeaderHeight=30,SectionPad=10,SectionIcon=14,RowGap=9,ControlRadius=4,
+FadeHeight=22,FloatMinWidth=240,TextPad=6,BarPad=6,TabHeight=38,TabCollapsed=46,
+TabExpanded=100,TabGap=4,PillRadius=6,BarRadius=9,TabIcon=22,LabelShift=6,BarGap
+=12,Margin=16,HudRadius=6,HudMargin=12}do local g=d.Metrics g.IconXIdle=(g.
+TabCollapsed-g.TabIcon)//2 g.IconXActive=(g.TabHeight-g.TabIcon)//2 g.LabelX=g.
+IconXActive+g.TabIcon g.LabelWidth=g.TabExpanded-g.LabelX g.BarHeight=g.
+TabHeight+g.BarPad*2 g.Stage=Vector2.new(g.Window.X+g.Margin*2,g.Window.Y+g.
+BarGap+g.BarHeight+g.Margin*2)end local g,h=Enum.EasingDirection.Out,Enum.
+EasingDirection.In d.Motion={Move=TweenInfo.new(0.3,Enum.EasingStyle.Cubic,g),
+LabelIn=TweenInfo.new(0.22,Enum.EasingStyle.Quad,g,0,false,0.06),LabelOut=
+TweenInfo.new(0.1,Enum.EasingStyle.Quad,g),Color=TweenInfo.new(0.2,Enum.
+EasingStyle.Quad,g),Hover=TweenInfo.new(0.14,Enum.EasingStyle.Quad,g),Control=
+TweenInfo.new(0.18,Enum.EasingStyle.Cubic,g),Slide=TweenInfo.new(0.08,Enum.
+EasingStyle.Quad,g),PageOut=TweenInfo.new(0.1,Enum.EasingStyle.Quad,h),PageIn=
+TweenInfo.new(0.16,Enum.EasingStyle.Quad,g),PopupIn=TweenInfo.new(0.14,Enum.
+EasingStyle.Quad,g),PopupOut=TweenInfo.new(0.1,Enum.EasingStyle.Quad,h),Fade=
+TweenInfo.new(0.18,Enum.EasingStyle.Quad,g),Intro=TweenInfo.new(0.35,Enum.
+EasingStyle.Cubic,g),BarIntro=TweenInfo.new(0.4,Enum.EasingStyle.Cubic,g,0,false
+,0.05),SmoothSpeed=30}return d end function a.c()local b=a.cache.c if not b then
+b={c=__modImpl()}a.cache.c=b end return b.c end end do local function __modImpl(
+)local b=a.b()local c,d,e,f,g=b.TweenService,b.UserInputService,b.GuiService,{},
+setmetatable({},{__mode='k'})f.ColorTweens=g function f.Tween(h,i,j)local k,l=c:
+Create(h,i,j),nil for m,n in j do if typeof(n)=='Color3'then local o=g[h]if not
+o then o={}g[h]=o end o[m]={k,j,i}l=true end end if l then k.Completed:Once(
+function()local m=g[h]if not m then return end for n,o in m do if o[1]==k then m
+[n]=nil end end if next(m)==nil then g[h]=nil end end)end k:Play()return k end
+function f.Apply(h,i,j,k)if k then for l,m in j do h[l]=m end else f.Tween(h,i,j
+)end end function f.New(h,i,j)local k=Instance.new(h)for l,m in i do k[l]=m end
+k.Parent=j return k end function f.Corner(h,i)return f.New('UICorner',{
+CornerRadius=UDim.new(0,i)},h)end function f.Padding(h,i,j,k,l)return f.New(
+'UIPadding',{PaddingTop=UDim.new(0,i),PaddingRight=UDim.new(0,j or i),
+PaddingBottom=UDim.new(0,k or i),PaddingLeft=UDim.new(0,l or j or i)},h)end
+function f.HList(h,i,j)return f.New('UIListLayout',{FillDirection=Enum.
+FillDirection.Horizontal,HorizontalAlignment=j or Enum.HorizontalAlignment.Left,
+VerticalAlignment=Enum.VerticalAlignment.Center,SortOrder=Enum.SortOrder.
+LayoutOrder,Padding=UDim.new(0,i)},h)end function f.VList(h,i)return f.New(
+'UIListLayout',{FillDirection=Enum.FillDirection.Vertical,SortOrder=Enum.
+SortOrder.LayoutOrder,Padding=UDim.new(0,i)},h)end function f.IsClick(h)return h
+.UserInputType==Enum.UserInputType.MouseButton1 or h.UserInputType==Enum.
+UserInputType.Touch end function f.Pointer(h)if h then return Vector2.new(h.
+Position.X,h.Position.Y)end return d:GetMouseLocation()-e:GetGuiInset()end
+function f.Inside(h,i)local j,k=h.AbsolutePosition,h.AbsoluteSize return i.X>=j.
+X and i.X<=j.X+k.X and i.Y>=j.Y and i.Y<=j.Y+k.Y end function f.Viewport()local
+h=workspace.CurrentCamera return h and h.ViewportSize or Vector2.new(1920,1080)
+end function f.GuiParent()if type(gethui)=='function'then local h,i=pcall(gethui
+)if h and i then return i end end local h,i=pcall(function()local h,i=game:
+GetService('CoreGui'),Instance.new('Folder')i.Parent=h i:Destroy()return h end)
+if h and i then return i end return b.Players.LocalPlayer:WaitForChild(
+'PlayerGui')end function f.EnsureFolder(h)if type(makefolder)~='function'or
+type(isfolder)~='function'then return end local i=''for j in string.gmatch(h,
+'[^/]+')do i=i==''and j or`{i}/{j}`if not isfolder(i)then makefolder(i)end end
+end function f.CanWrite()return type(writefile)=='function'and type(readfile)==
+'function'and type(isfile)=='function'end function f.EscapeRich(h)return(
+tostring(h):gsub('&','&amp;'):gsub('<','&lt;'):gsub('>','&gt;'))end local h={
+RightShift='RShift',LeftShift='LShift',RightControl='RCtrl',LeftControl='LCtrl',
+RightAlt='RAlt',LeftAlt='LAlt',Return='Enter',Backquote='`',Insert='Ins',
+MouseButton1='MB1',MouseButton2='MB2',MouseButton3='MB3'}function f.KeyName(i)if
+not i or i==Enum.KeyCode.Unknown then return'None'end return h[i.Name]or i.Name
+end return f end function a.d()local b=a.cache.d if not b then b={c=__modImpl()}
+a.cache.d=b end return b.c end end do local function __modImpl()return{Extent=
+660,Sizes={[32]={base=
+[[iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABkklEQVR42u3VIWwCMRTGcQQCgUBMICYQCCQSiZxATE4gEBOofxCISRLkBHICgZxATCInEJMIxARiYoJ8QSAQCARLk15CLhDu2l6WJbvkS8793mtf21zu/0vxSSpJaknqSRrY9CXdSypnheYltSXNJR2vZGGLK4XCTWerBHA8G0ld365fHOB4hi54UdK7J7yW1HHt/s0D3puuTROueN8Dn0qq+ux71XaQFl5KaoaY+InLpJuBDYHfpOj+IGkU7KzbAh4T4jNJtSxuu9crsLmMWlne8csL8NaejHwoC3g4V8DuzD6PQz4wQB2YA0fgNl7AKW4enXpAuAyMgYPFTSrnVuBL0kNAOA/0ge0JfLEAc54LAfEWsDoDmxwyG2agBswuwFEWWcAlYBTb50t5zgXe5y6wSQBHaYTCm8AyBRxm+YEqME0JR7nzgYvAENg74lMfvAOsHWGTT9OAC9wAPjzgCC+74G1P+Gjv/vJvLP0OeDLHNMTUF4CeOUIJ4G9g4NX1lWIq5j23iHnhJvbfrFQt9xe/HxztiVt070ijAAAAAElFTkSuQmCC]]
+,accent=
+[[iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABAElEQVR42u2WqxKCQBRADQQDgWAwGIhEopHoJxj4AKOBSDP6AUajn2AkGAwGo9FAJBgMBMJxdmZnnHFE5PIwuKcvZ5f7HAwMhn8AGAIxcALsvuVz4MqTfV9iH0h4z7JL8QjYAAXl3ACnbbEFRPrj3xC3KZ8BF+qRtiH2VFIh4w5MpGIHWFfE+RNbYCyN8wLIhOIjMJW+OgDOQnEKhFKxC+yE4hxYibqfOqQP50K5urQrfXWof5sEFaagSWkdhOJMJ6jVtLaTmuJCl6TTVlcLa8hVE/K6mN1V8Vdtd9b1DC+bYlHjOH95id1LnNWIHfW5ydi6IlRS+j/b5cxGazB0zQP59ssHEZNuJQAAAABJRU5ErkJggg==]]
+},[128]={base=
+[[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]]
+,accent=
+[[iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADqklEQVR42u3dn1ekURzH8YGBIAgGgoGBhSAIgiAIgiBYCIKFYGAhWFgIgs5ZCMJgYSEIgiAIgmBhIQiCYCFYCIIgCIKBz557zm1/nZ1mmnl+3Of5vF9/wMLz+fbcee733u82GgAAAAAAAAAAAAAAAAAAACicpK6kK0kzPA2v4BclXeq3O4rAI/i2pCP9XyiCNk+pnsFPSNqR9KSXfZc0xROrV/jrkn5oeOeSmjy56gc/L+mbRrPHE6xu8NOSvkjqaTxveZrVCr4paUvSg7IR/p0OT7Ya4a9KulH2vvJ00w5+RtKZ8rXJk04v+ClJ+xms88N4ZClIa51/L+lexTrh6Zcf/rKka5VnmRTKCf6NpGOV74o0ig1+UtLuENu3RdogmWLC34jNmdTcsE2cb/ALki6UNnYIcwg+tGkPVQ2XJJZd8KFNux2/tatkgfTGD/+1bdqUHJDg6MHPhT12VVv4MpkkzdcF38qoTZuKLqkOv337McM2bSrOSXdw+CvxnF0d9Tg/2D/4Itq0KXhH2n8HH9q0ezVa5wc5JPVy27Rlo00saSler3IS9i/W3YPvvHDLpq6e4gWTCefgQ5v2U2Jt2kLWe/urY+FXr6Rbs+DDJdJF9+Cr0KbN2p39AZB4y+bAcJ3ftd7kqXCbduzPunAG0f2vfi2nWzYpu7Y/9StpNl6NdhIaVJvW5/xim/az0fbtcyNn332db8bqfzD7qw9vuVnatPVt0/YTftesugcfbtmcGq7zW+7bt25t2mdhD2PafZ3vJnrLJk9hNtC8++v+32GIDm7tT+nQpvXevt0xbNMe2U/woE3rG/w4wxCr3Kbtum/fOrZpe/FT1r5Nu2W4fXtKmza/YYgpC9vVK7RpadPabt/uG7ZpQ2u6RZuWNq1l+GUPQyyrTbvWcBcvXDi97h/jwdOJBn4Vgcumjneb9oUC2K558BdM2Br8yUeb1rwI6rTZ8xQvkjJRy3AZoE07YgG0Kx58GBaxRJLjFUEVByzdxzExTNPOqPFDm5Yfg8k743/dzq8ANmjTehdAM8G3wEMc+8o6b/YW6MVBzy1SKf4tUPYlzjDafY40yiuClZKCZxhiQkVwQpvWuwA6BQ1sYhhiwkWwSZuWIsj6dDDDECtWAO2MRrI/D0OkTWv4VXBsf8umBkWwM0LwDEOsWREMOwSCNm1NC2BywClihiEaFEGrz1YxbVqjIpj+owgYhmhcBB9Y5wEAAAAAAAAAAAAAAAAAAAAAAAAAeJWfQ2rqqW27NUAAAAAASUVORK5CYII=]]
+}}}end function a.e()local b=a.cache.e if not b then b={c=__modImpl()}a.cache.e=
+b end return b.c end end do local function __modImpl()local b,c=a.c(),a.d()local
+d,e,f,g,h,i,j,k,l,m=c.New,290,640,-30,-22,38,92,13,Color3.fromRGB(233,233,233),
+Color3.fromRGB(110,110,110)local function Band(n,o)local p,q=0.002,{}local 
+function Add(r,s)r=math.clamp(r,0,1)if#q==0 or r>q[#q].Time then table.insert(q,
+NumberSequenceKeypoint.new(r,s))end end Add(0,n<=0 and 0 or 1)if n>0 then Add(n-
+p,1)Add(n,0)end if o<1 then Add(o,0)Add(o+p,1)end Add(1,o>=1 and 0 or 1)return
+NumberSequence.new(q)end local n={}function n.new(o,p,q,r)local s=o/f local t,u,
+v=e*2*s,math.max(k*s,0.6),j*s local function Fraction(w)return(w+t/2)/t end
+local w={Name='Logo',Size=UDim2.fromOffset(o,o),BackgroundTransparency=1}for x,y
+in r or{}do w[x]=y end local x=d('Frame',w,q)local y=x.ZIndex local function 
+Slice(z,A,B,C,D)local E=d('Frame',{Name=z,AnchorPoint=Vector2.new(0.5,0.5),Size=
+UDim2.fromOffset(t,t),BackgroundColor3=A,BorderSizePixel=0,ZIndex=y},x)d(
+'UICorner',{CornerRadius=UDim.new(1,0)},E)d('UIGradient',{Rotation=90,
+Transparency=Band(B,C)},E)return{Object=E,Shift=D}end local z,A,B={Slice('Top',l
+,0,Fraction(-v-u),h),Slice('Middle',p or b.DefaultAccent,Fraction(-v+u),
+Fraction(v-u),i),Slice('Bottom',m,Fraction(v+u),1,h)},{Frame=x},g local function 
+Layout()local C=math.rad(B)local D=Vector2.new(math.cos(C),math.sin(C))for E,F
+in z do local G=D*F.Shift*s F.Object.Rotation=B F.Object.Position=UDim2.new(0.5,
+G.X,0.5,G.Y)end end function A:SetAccent(C)z[2].Object.BackgroundColor3=C end
+function A:SetRotation(C)B=g+C Layout()end function A:SetShift(C)z[2].Shift=C
+Layout()end Layout()return A end local o,p,q=a.e(),
+[[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/]],{}for r=1,#
+p do q[string.byte(p,r)]=r-1 end local function Decode(r)local s,t,u={},0,0 for
+v=1,#r do local w=q[string.byte(r,v)]if w then t=bit32.bor(bit32.lshift(t,6),w)u
++=6 if u>=8 then u-=8 table.insert(s,string.char(bit32.band(bit32.rshift(t,u),
+0xff)))end end end return table.concat(s)end local r={}function n.Assets(s)if r[
+s]~=nil then return r[s]or nil end local t,u=pcall(function()assert(type(
+getcustomasset)=='function'and c.CanWrite(),'no custom assets')local t,u=`{s}/assets`
+,{}c.EnsureFolder(t)for v,w in o.Sizes do u[v]={}for x,y in w do local z,A=
+Decode(y),`{t}/logo-{v}-{x}.png`if not isfile(A)or readfile(A)~=z then
+writefile(A,z)end u[v][x]=getcustomasset(A)end end return u end)r[s]=t and u or
+false return t and u or nil end function n.image(s,t,u,v,w)local x={Name='Logo',
+Size=UDim2.fromOffset(s,s),BackgroundTransparency=1}for y,z in w or{}do x[y]=z
+end local y,z,A=d('Frame',x,v),0 for B in u do z=math.max(z,B)if B>=s and(not A
+or B<A)then A=B end end local B=u[A or z]local function Layer(C,D)return d(
+'ImageLabel',{Name=C,BackgroundTransparency=1,Size=UDim2.fromScale(1,1),Image=B[
+string.lower(C)],ImageColor3=D,ScaleType=Enum.ScaleType.Fit,ZIndex=y.ZIndex},y)
+end Layer('Base',Color3.new(1,1,1))local C,D=Layer('Accent',t or b.DefaultAccent
+),{Frame=y}function D:SetAccent(E)C.ImageColor3=E end return D end return n end
+function a.f()local b=a.cache.f if not b then b={c=__modImpl()}a.cache.f=b end
+return b.c end end do local function __modImpl()local b,c=a.b(),a.d()local d,e,f
+,g,h,i=b.HttpService,LPH_ENCSTR(
+[[https://cdn.jsdelivr.net/gh/rsms/inter@v3.19/docs/font-files/]]),LPH_ENCSTR(
+'https://molto.pages.dev/source.lua'),'lucide',{{Name='Regular',Weight=400,Enum=
+Enum.FontWeight.Regular},{Name='Medium',Weight=500,Enum=Enum.FontWeight.Medium},
+{Name='SemiBold',Weight=600,Enum=Enum.FontWeight.SemiBold}},{}local function 
+Split(j)local k,l=string.match(j,'^(%a+):(.+)$')if k then return l,k end return
+j,g end local function PreloadNames(j,k)local l={}for m,n in k do if type(n)==
+'string'then local o,p=Split(n)l[p]=l[p]or{}table.insert(l[p],o)end end for m,n
+in l do pcall(j.PreloadAsync,n,m)end end local function LoadFonts(j,k)local l,m=
+'rbxasset://fonts/families/Inter.json',{}for n,o in h do m[o.Name]=Font.new(l,o.
+Enum)end local n=type(getcustomasset)=='function'and type(writefile)=='function'
+and type(isfile)=='function'if not n then return m end local o,p=pcall(function(
+)local o,p=`{j}/fonts`,{}c.EnsureFolder(o)for q,r in h do local s=`Inter-{r.Name
+}.otf`local t=`{o}/{s}`if not isfile(t)then local u=game:HttpGet(e..s)assert(#u>
+1000 and u:sub(1,4)=='OTTO',`bad font download: {s}`)writefile(t,u)end table.
+insert(p,{name=r.Name,weight=r.Weight,style='normal',assetId=getcustomasset(t)})
+end local q=`{o}/Inter.json`writefile(q,d:JSONEncode({name='Inter',faces=p}))
+local r=getcustomasset(q)for s,t in h do m[t.Name]=Font.new(r,t.Enum)end end)if
+not o then k(`Inter could not be loaded, using the built-in copy: {p}`)end
+return m end local function LoadIcons(j,k)if type(loadstring)~='function'then
+return nil end local l,m=pcall(function()return loadstring(game:HttpGet(f))()end
+)if not l or type(m)~='table'then k(`icons could not be loaded: {m}`)return nil
+end pcall(m.SetProvider,g)PreloadNames(m,j)return m end function i.Load(j,k,l)
+local m,n=LoadFonts(j,l),LoadIcons(k,l)local function GetAsset(o)if not(n and o)
+then return nil end local p,q=Split(o)local r,s=pcall(n.GetAsset,p,q)return r
+and s or nil end local function Icon(o,p,q,r,s,t)local u,v=GetAsset(o),{Name=
+'Icon',Size=UDim2.fromOffset(p,p),BackgroundTransparency=1,ZIndex=4}for w,x in s
+or{}do v[w]=x end if u then if u.Url and(t or not u.FontFace)then v.Image=u.Url
+v.ImageRectSize=u.ImageRectSize v.ImageRectOffset=u.ImageRectOffset v.
+ImageColor3=q v.ScaleType=Enum.ScaleType.Fit local w=c.New('ImageLabel',v,r)
+return w,'ImageColor3',w end v.Text=u.Text v.FontFace=u.FontFace v.TextSize=p v.
+TextColor3=q v.TextXAlignment=Enum.TextXAlignment.Center v.TextYAlignment=Enum.
+TextYAlignment.Center local w=c.New('TextLabel',v,r)return w,'TextColor3',w end
+local w,x=c.New('Frame',v,r),math.max(4,p//3)local y=c.New('Frame',{Name='Dot',
+AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.
+fromOffset(x,x),BackgroundColor3=q,BorderSizePixel=0,ZIndex=v.ZIndex},w)c.
+Corner(y,x)return w,'BackgroundColor3',y end return{Fonts=m,Icon=Icon,Preload=
+function(o)if n then task.spawn(PreloadNames,n,o)end end}end return i end
+function a.g()local b=a.cache.g if not b then b={c=__modImpl()}a.cache.g=b end
+return b.c end end do local function __modImpl()local b,c,d,e=a.b(),a.c(),a.d(),
+a.f()local f,g,h,i,j,k,l,m,n,o,p,q=b.RunService,d.New,d.Tween,168,0.9,1.6,-22,38
+,0.16,0.22,TweenInfo.new(0.3,Enum.EasingStyle.Cubic,Enum.EasingDirection.Out),
+TweenInfo.new(0.35,Enum.EasingStyle.Cubic,Enum.EasingDirection.In)local function 
+BackOut(r)r=math.clamp(r,0,1)local s=2.2 local t=s+1 return 1+t*(r-1)^3+s*(r-1)^
+2 end local r,s=44100,'rbxasset://sounds/clickfast.wav'local function SnapWave()
+local t,u,v=Random.new(7031),math.floor(r*0.18),2*math.pi*2400/r local w=math.
+sin(v)/(2.2)local x=1+w local y,z,A,B,C,D,E,F,G,H=w/x,-w/x,-2*math.cos(v)/x,(1-w
+)/x,0,0,0,0,table.create(u),0 for I=1,u do local J,K=(I-1)/r,t:NextNumber(-1,1)
+local L=y*K+z*D-A*E-B*F D,C=C,K F,E=E,L local M=math.min(1,J/0.0006)local N=L*
+math.exp(-J/0.02)*M+K*math.exp(-J/0.0025)*0.3+math.sin(2*math.pi*190*J)*math.
+exp(-J/0.01)*0.12*M G[I]=N H=math.max(H,math.abs(N))end local I,J=H>0 and 0.85/H
+or 0,table.create(u+1)J[1]=string.pack('<c4I4c4c4I4I2I2I4I4I2I2c4I4','RIFF',36+u
+*2,'WAVE','fmt ',16,1,1,r,r*2,2,16,'data',u*2)for K,L in G do J[K+1]=string.
+pack('<i2',math.clamp(math.round(L*I*32767),-32768,32767))end return table.
+concat(J)end local function SnapSound(t)local u,v=pcall(function()assert(type(
+getcustomasset)=='function'and d.CanWrite(),'no custom assets')local u=`{t}/assets`
+local v,w=`{u}/snap.wav`,SnapWave()d.EnsureFolder(u)if not isfile(v)or readfile(
+v)~=w then writefile(v,w)end return getcustomasset(v)end)return u and v or s end
+local t={}function t.Show(u)local v,w=c.Colors(),g('ScreenGui',{Name=
+'tabs.loading',ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=1000,
+ZIndexBehavior=Enum.ZIndexBehavior.Sibling},nil)local x=g('CanvasGroup',{Name=
+'Splash',AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,10),Size=
+UDim2.fromOffset(i+24,i+24),BackgroundTransparency=1,GroupTransparency=1},w)
+local y,z=g('UIScale',{Scale=0.92},x),e.new(i,v.Accent,x,{AnchorPoint=Vector2.
+new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5)})local A=g('UIScale',{Scale=1},z.
+Frame)z:SetShift(l)local B pcall(function()B=g('Sound',{Name='tabs.snap',SoundId
+=SnapSound(u or'tabs'),Volume=0.7},b.SoundService)end)local C,D=os.clock(),nil
+local function Render()local E=os.clock()if D then local F=(E-D)/n z:SetShift(l+
+(m-l)*BackOut(F))A.Scale=1+0.05*math.exp(-math.max(E-D,0)/0.08)else local F=((E-
+C)%k)/k A.Scale=1-0.025*(0.5-0.5*math.cos(F*2*math.pi))end end Render()local E,F
+,G,H={},true,nil,nil function E:Destroy()if not F then return end F=false if H
+then H:Disconnect()end w:Destroy()if B then local I=B B=nil task.delay(0.5,
+function()I:Destroy()end)end end local function Snap()D=os.clock()A.Scale=1 if B
+then pcall(function()B:Play()end)end task.delay(n+o,function()if not F then
+return end task.spawn(G)h(x,q,{GroupTransparency=1,Position=UDim2.new(0.5,0,0.5,
+-8)})h(y,q,{Scale=1.06})task.delay(q.Time,function()E:Destroy()end)end)end H=f.
+RenderStepped:Connect(function()Render()if G and not D and os.clock()-C>=j then
+Snap()end end)function E:Finish(I)if G then return end G=I or function()end if
+not F then task.spawn(G)end end local I=pcall(function()w.Parent=d.GuiParent()
+end)if not I then E:Destroy()else h(x,p,{GroupTransparency=0,Position=UDim2.
+fromScale(0.5,0.5)})h(y,p,{Scale=1})end return E end return t end function a.h()
+local b=a.cache.h if not b then b={c=__modImpl()}a.cache.h=b end return b.c end
+end end a.a()local b,c,d,e,f,g,h,i,j,k,l,m=a.b(),a.c(),a.d(),a.f(),a.g(),a.h(),
+'https://jnkie.com/flow/12394cff-59cf-4022-940e-a0742372fea7',
+[[https://api.jnkie.com/api/v1/luascripts/public/ef914d5a8509cd5b71454284c02a94f26955767d1437e40e3393ee3cecc42d73/download]]
+,'https://jnkie.com/sdk/library.lua','tabs','1181180','tabs'local n,o,p,q,r,s,t,
+u,v,w,x,y,z,A,B,C=`{m}/key.txt`,b.UserInputService,d.New,d.Tween,d.Corner,d.
+Padding,d.HList,d.VList,c.Metrics,c.Motion,c.White,c.Black,c.Colors(),Color3.
+fromRGB(255,96,96),320,type(getgenv)=='function'and getgenv()or _G local 
+function Warn(D)warn(`[tabs] {D}`)end local function ReadKey()local D,E=pcall(
+function()return d.CanWrite()and isfile(n)and readfile(n)or''end)return D and E
+or''end local function SaveKey(D)pcall(function()if d.CanWrite()then d.
+EnsureFolder(m)writefile(n,D)end end)end local function CopyKeyLink()local D=
+setclipboard or toclipboard or(syn and syn.write_clipboard)return type(D)==
+'function'and pcall(D,h)end local function Trim(D)return string.match(D,
+'^%s*(.-)%s*$')end local D,E={KEY_INVALID=
+"That key isn't valid. Press Get Key to get a new one.",KEY_EXPIRED=
+'Your key has expired. Press Get Key to get a new one.',KEY_INVALIDATED=
+'That key has been disabled. Press Get Key to get a new one.',ALREADY_USED=
+[[That key has already been used. Press Get Key to get a new one.]],
+HWID_MISMATCH=
+[[That key is linked to another device. Reset your HWID, then try again.]],
+HWID_BANNED='This device is banned from the key system.',SERVICE_MISMATCH=
+[[That key is for a different script. Press Get Key to get one for tabs.]],
+PREMIUM_REQUIRED='That key needs premium.'},{KEY_INVALID=true,KEY_EXPIRED=true,
+KEY_INVALIDATED=true,ALREADY_USED=true,SERVICE_MISMATCH=true}local function 
+Reason(F)return D[F]or`Key rejected ({F or'unknown'}). Press Get Key to get a new one.`
+end local F local function CheckKey(G)if k==''or l==''then return'unknown'end
+local H,I=pcall(function()if not F then F=loadstring(game:HttpGet(j))()F.service
+=k F.identifier=l end return F.check_key(G)end)if not H or type(I)~='table'then
+Warn(`key check failed: {I}`)return'unknown'end if I.valid then return'valid'end
+local J=tostring(I.error)if J=='ERROR'or string.match(J,'^http')then return
+'unknown',J end return'invalid',J end local function Fetch()return pcall(
+function()local G,H=loadstring(game:HttpGet(i))assert(G,H)return G end)end local 
+function Launch(G,H)C.SCRIPT_KEY=G SaveKey(G)task.spawn(function()local I,J=
+pcall(H)if not I then Warn(`script error: {J}`)end end)end local G=C.
+IndexHubLoader if G then pcall(G.Destroy,G)C.IndexHubLoader=nil end local H=
+Trim(type(C.SCRIPT_KEY)=='string'and C.SCRIPT_KEY~=''and C.SCRIPT_KEY or
+ReadKey())local I,J,K=H,nil,nil if H~=''then local L,M=CheckKey(H)if L=='valid'
+then local N,O=Fetch()if N then Launch(H,O)return end Warn(`loader: {O}`)J,K=
+"Couldn't download the script, press Load to try again.",A elseif L=='invalid'
+then J,K=Reason(M),A if E[M]then SaveKey('')I=''end elseif M=='http 429'then J=
+[[Too many key checks right now. Press Load to try your saved key.]]elseif M
+then J="Couldn't check your saved key. Press Load to try it."end end local L=p(
+'ScreenGui',{Name='IndexLoader',ResetOnSpawn=false,IgnoreGuiInset=true,
+DisplayOrder=1000,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})C.IndexHubLoader=L
+local M,N=g.Show(m),f.Load(m,{'key-round','link','log-in','x'},Warn)local O,P=N.
+Fonts,N.Icon local function Text(Q,R,S,T)local U={Name='Text',AutomaticSize=Enum
+.AutomaticSize.X,Size=UDim2.fromScale(0,1),BackgroundTransparency=1,Text=R,
+TextColor3=S,TextSize=12,FontFace=O.Medium,TextXAlignment=Enum.TextXAlignment.
+Left,TextYAlignment=Enum.TextYAlignment.Center,ZIndex=4}for V,W in T or{}do U[V]
+=W end return p('TextLabel',U,Q)end local Q=p('CanvasGroup',{Name='Stage',
+AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,0.5,8),Size=UDim2.
+fromOffset(B+v.Margin*2,200),BackgroundTransparency=1,GroupTransparency=1,ZIndex
+=2},L)local R=p('Frame',{Name='MainWindow',Position=UDim2.fromOffset(v.Margin,v.
+Margin),Size=UDim2.fromOffset(B,0),AutomaticSize=Enum.AutomaticSize.Y,
+BackgroundColor3=z.Window,BorderSizePixel=0,ZIndex=1},Q)r(R,v.WindowRadius)s(R,v
+.HeaderTop,v.Inset,v.Inset,v.Inset)u(R,v.HeaderGap)local function FitStage()Q.
+Size=UDim2.fromOffset(B+v.Margin*2,R.AbsoluteSize.Y+v.Margin*2)end R:
+GetPropertyChangedSignal('AbsoluteSize'):Connect(FitStage)local S=p('Frame',{
+Name='TopBar',LayoutOrder=1,Size=UDim2.new(1,0,0,v.HeaderHeight),
+BackgroundTransparency=1,Active=true,ZIndex=2},R)local T=p('Frame',{Name=
+'Breadcrumb',Size=UDim2.new(1,-30,1,0),BackgroundTransparency=1,ZIndex=2},S)t(T,
+6)do local U,V=p('Frame',{Name='Logo',LayoutOrder=0,Size=UDim2.fromOffset(v.
+LogoSize+3,v.LogoSize),BackgroundTransparency=1,ZIndex=2},T),e.Assets(m)if V
+then e.image(v.LogoSize,z.Accent,V,U,{ZIndex=2})else e.new(v.LogoSize,z.Accent,U
+,{ZIndex=2})end end Text(T,'tabs',z.Text,{Name='Title',LayoutOrder=1,TextSize=v.
+HeaderText,FontFace=O.SemiBold,ZIndex=2})Text(T,'Key',z.Muted,{Name='TabName',
+LayoutOrder=2,TextSize=v.HeaderText,ZIndex=2})local U=p('TextButton',{Name=
+'Close',AnchorPoint=Vector2.new(1,0.5),Position=UDim2.fromScale(1,0.5),Size=
+UDim2.fromOffset(22,22),BackgroundColor3=z.Control,BackgroundTransparency=1,
+AutoButtonColor=false,Text='',ZIndex=3},S)r(U,v.ControlRadius)do local V,W,X=P(
+'x',14,z.Muted,U,{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,
+0.5),ZIndex=3})U.MouseEnter:Connect(function()q(U,w.Hover,{
+BackgroundTransparency=0})q(X,w.Hover,{[W]=z.SectionTitle})end)U.MouseLeave:
+Connect(function()q(U,w.Hover,{BackgroundTransparency=1})q(X,w.Hover,{[W]=z.
+Muted})end)end local V=p('Frame',{Name='KeySection',LayoutOrder=2,Size=UDim2.
+fromScale(1,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundColor3=z.SectionBody
+,BorderSizePixel=0,ZIndex=3},R)r(V,v.SectionRadius)do local W=p('Frame',{Name=
+'Header',Size=UDim2.new(1,0,0,v.SectionHeaderHeight),BackgroundColor3=z.
+SectionHeader,BorderSizePixel=0,ZIndex=3},V)r(W,v.SectionRadius)p('Frame',{Name=
+'SquareBottom',AnchorPoint=Vector2.new(0,1),Position=UDim2.fromScale(0,1),Size=
+UDim2.new(1,0,0,v.SectionRadius),BackgroundColor3=z.SectionHeader,
+BorderSizePixel=0,ZIndex=3},W)local X=p('Frame',{Name='TitleRow',Size=UDim2.
+fromScale(1,1),BackgroundTransparency=1,ZIndex=4},W)s(X,0,0,0,v.SectionPad)t(X,7
+)P('key-round',v.SectionIcon,z.Accent,X,{LayoutOrder=1})Text(X,'Key System',z.
+SectionTitle,{Name='Title',LayoutOrder=2,TextSize=13,FontFace=O.SemiBold})end
+local W=p('Frame',{Name='Body',Position=UDim2.fromOffset(0,v.SectionHeaderHeight
+),Size=UDim2.fromScale(1,0),AutomaticSize=Enum.AutomaticSize.Y,
+BackgroundTransparency=1,ZIndex=3},V)s(W,v.SectionPad)u(W,v.RowGap)local 
+function Row(X,Y)return p('Frame',{Name='Row',LayoutOrder=X,Size=UDim2.new(1,0,0
+,Y),BackgroundTransparency=1,ZIndex=4},W)end local function Paragraph(X,Y)return
+p('TextLabel',{Name='Paragraph',LayoutOrder=X,Size=UDim2.fromScale(1,0),
+AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,Text=Y,TextColor3=z.
+Muted,TextSize=12,TextWrapped=true,LineHeight=1.1,FontFace=O.Regular,
+TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,
+ZIndex=4},W)end local function MakeButton(X,Y,Z,_,aa)local ab={Name='Button',
+Size=UDim2.fromScale(1,1),BackgroundColor3=_ and z.Accent or z.Control,
+BorderSizePixel=0,AutoButtonColor=false,Text='',ZIndex=4}for ac,ad in aa or{}do
+ab[ac]=ad end local ac,ad=p('TextButton',ab,X),ab.BackgroundColor3 local ae,af,
+ag=_ and ad:Lerp(x,0.12)or z.ControlHover,_ and ad:Lerp(y,0.14)or z.ControlPress
+,false r(ac,v.ControlRadius)ac.MouseEnter:Connect(function()ag=true q(ac,w.Hover
+,{BackgroundColor3=ae})end)ac.MouseLeave:Connect(function()ag=false q(ac,w.Hover
+,{BackgroundColor3=ad})end)ac.MouseButton1Down:Connect(function()q(ac,w.Hover,{
+BackgroundColor3=af})end)ac.MouseButton1Up:Connect(function()q(ac,w.Hover,{
+BackgroundColor3=ag and ae or ad})end)local ah=p('Frame',{Name='Content',Size=
+UDim2.fromScale(1,1),BackgroundTransparency=1,ZIndex=4},ac)t(ah,6,Enum.
+HorizontalAlignment.Center)local ai=_ and z.Window or z.SectionTitle P(Z,13,ai,
+ah,{LayoutOrder=1})local aj=Text(ah,Y,ai,{LayoutOrder=2,FontFace=O.SemiBold})
+return ac,aj end Paragraph(1,
+[[Press Get Key to copy the key link, open it in your browser, then paste your key below and press Load.]]
+)do local aa=Row(2,16)Text(aa,'Key link',z.SectionTitle)Text(aa,'jnkie.com',z.
+Muted,{Name='Value',AnchorPoint=Vector2.new(1,0),Position=UDim2.fromScale(1,0),
+TextXAlignment=Enum.TextXAlignment.Right})end local aa,ab do local ac=p('Frame',
+{Name='Input',LayoutOrder=3,Size=UDim2.new(1,0,0,26),BackgroundColor3=z.InputBg,
+BorderSizePixel=0,ClipsDescendants=true,ZIndex=4},W)r(ac,v.ControlRadius)ab=p(
+'UIStroke',{Thickness=1,Color=z.Stroke,ApplyStrokeMode=Enum.ApplyStrokeMode.
+Border},ac)aa=p('TextBox',{Name='Box',Position=UDim2.fromOffset(9,0),Size=UDim2.
+new(1,-18,1,0),BackgroundTransparency=1,ClearTextOnFocus=false,Text=I,
+PlaceholderText='Paste your key here',PlaceholderColor3=z.Muted,TextColor3=z.
+Text,TextSize=12,FontFace=O.Medium,TextXAlignment=Enum.TextXAlignment.Left,
+TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=5},ac)local ad=false local function 
+Paint()local ae=aa:IsFocused()and z.Accent or(ad and z.StrokeHover or z.Stroke)
+q(ab,w.Hover,{Color=ae})end ac.MouseEnter:Connect(function()ad=true Paint()end)
+ac.MouseLeave:Connect(function()ad=false Paint()end)aa.Focused:Connect(Paint)aa.
+FocusLost:Connect(Paint)end local ac,ad,ae,af do local ag,ah=Row(4,28),6 ac,ad=
+MakeButton(ag,'Get Key','link',false,{Size=UDim2.new(0.5,-ah/2,1,0)})ae,af=
+MakeButton(ag,'Load','log-in',true,{Position=UDim2.new(0.5,ah/2,0,0),Size=UDim2.
+new(0.5,-ah/2,1,0)})end local ag=Paragraph(5,'')ag.Visible=false local function 
+SetStatus(ah,ai)ag.Visible=ah~=nil and ah~=''ag.Text=ah or''ag.TextColor3=ai or
+z.Muted end SetStatus(J,K)do local ah,ai,aj S.InputBegan:Connect(function(X)if d
+.IsClick(X)then ah,ai,aj=X,X.Position,Q.Position end end)o.InputChanged:Connect(
+function(X)if not ah then return end local Y=X.UserInputType==Enum.UserInputType
+.MouseMovement or(X.UserInputType==Enum.UserInputType.Touch and X==ah)if Y then
+local Z=X.Position-ai Q.Position=UDim2.new(aj.X.Scale,aj.X.Offset+Z.X,aj.Y.Scale
+,aj.Y.Offset+Z.Y)end end)o.InputEnded:Connect(function(X)if X==ah or X.
+UserInputType==Enum.UserInputType.MouseButton1 then ah=nil end end)end local ah=
+false L.Parent=d.GuiParent()FitStage()M:Finish(function()if ah then return end
+q(Q,w.Intro,{GroupTransparency=0,Position=UDim2.fromScale(0.5,0.5)})end)local 
+function Dismiss()if ah then return end ah=true M:Destroy()local ai=TweenInfo.
+new(0.18,Enum.EasingStyle.Quad,Enum.EasingDirection.In)q(Q,ai,{GroupTransparency
+=1,Position=Q.Position+UDim2.fromOffset(0,8)})task.delay(ai.Time+0.05,function()
+L:Destroy()if C.IndexHubLoader==L then C.IndexHubLoader=nil end end)end U.
+MouseButton1Click:Connect(Dismiss)local ai=0 ac.MouseButton1Click:Connect(
+function()local aj=CopyKeyLink()SetStatus(aj and
+'Key link copied, paste it into your browser.'or`Get your key at {h}`)if not aj
+then return end ai+=1 ad.Text='Copied!'local X=ai task.delay(1.6,function()if X
+==ai and ad.Parent then ad.Text='Get Key'end end)end)local aj=false local 
+function Submit()if aj or ah then return end local X=Trim(aa.Text)if X==''then
+SetStatus('Paste your key first. Press Get Key to get one.',A)q(ab,w.Hover,{
+Color=A})return end aj=true af.Text='Checking...'SetStatus()local Y,Z=CheckKey(X
+)if ah then return end if Y=='invalid'then aj=false af.Text='Load'SetStatus(
+Reason(Z),A)q(ab,w.Hover,{Color=A})return end af.Text='Loading...'local _,ak=
+Fetch()if not _ then aj=false af.Text='Load'SetStatus(
+"Couldn't download the script, try again.",A)Warn(`loader: {ak}`)return end
+Dismiss()Launch(X,ak)end ae.MouseButton1Click:Connect(Submit)aa.FocusLost:
+Connect(function(ak)if ak then Submit()end end)
