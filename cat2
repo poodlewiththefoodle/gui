@@ -238,7 +238,7 @@ end)if not I then E:Destroy()else h(x,p,{GroupTransparency=0,Position=UDim2.
 fromScale(0.5,0.5)})h(y,p,{Scale=1})end return E end return t end function a.h()
 local b=a.cache.h if not b then b={c=__modImpl()}a.cache.h=b end return b.c end
 end end a.a()local b,c,d,e,f,g,h,i,j,k,l,m=a.b(),a.c(),a.d(),a.f(),a.g(),a.h(),
-'https://jnkie.com/flow/12394cff-59cf-4022-940e-a0742372fea7',
+'https://jnkie.com/get-key/tabs',
 [[https://api.jnkie.com/api/v1/luascripts/public/ef914d5a8509cd5b71454284c02a94f26955767d1437e40e3393ee3cecc42d73/download]]
 ,'https://jnkie.com/sdk/library.lua','tabs','1181180','tabs'local n,o,p,q,r,s,t,
 u,v,w,x,y,z,A,B,C=`{m}/key.txt`,b.UserInputService,d.New,d.Tween,d.Corner,d.
